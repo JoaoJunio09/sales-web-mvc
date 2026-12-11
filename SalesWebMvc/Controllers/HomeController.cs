@@ -18,8 +18,12 @@ namespace SalesWebMvc.Controllers
             return View();
         }
 
+
         public IActionResult Privacy()
         {
+            ViewData["Message"] = "Salles Web MVC App from C# Course";
+            ViewData["Professor"] = "Nélio Alves";
+
             return View();
         }
 
