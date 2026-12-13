@@ -22,6 +22,22 @@ namespace SalesWebMvc.Controllers
             return View(list);
         }
 
+        public IActionResult Details(int? id)
+        {
+            if (id == null)
+            {
+                return NotFound();
+            }
+
+            var seller = _sellerService.FindById(id.Value);
+            if (seller == null)
+            {
+                return NotFound();
+            }
+
+            return View(seller);
+        }
+
         public IActionResult Create()
         {
             var departments = _departmentService.FindAll();
